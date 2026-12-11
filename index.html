@@ -233,9 +233,9 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
 
 /* ===== catalogue-first masthead ===== */
 .wrap.wide{max-width:1180px}
-.stage3d{position:absolute; top:0; right:-6%; width:64%; height:100%; z-index:0; pointer-events:none;
-  opacity:1; -webkit-mask-image:radial-gradient(84% 92% at 60% 44%, #000 24%, rgba(0,0,0,.62) 58%, rgba(0,0,0,.18) 82%, transparent 96%);
-  mask-image:radial-gradient(84% 92% at 60% 44%, #000 24%, rgba(0,0,0,.62) 58%, rgba(0,0,0,.18) 82%, transparent 96%)}
+.stage3d{position:absolute; top:0; right:-4%; width:70%; height:100%; z-index:0; pointer-events:none;
+  opacity:1; -webkit-mask-image:radial-gradient(98% 106% at 56% 46%, #000 42%, rgba(0,0,0,.74) 70%, rgba(0,0,0,.28) 90%, transparent 100%);
+  mask-image:radial-gradient(98% 106% at 56% 46%, #000 42%, rgba(0,0,0,.74) 70%, rgba(0,0,0,.28) 90%, transparent 100%)}
 .stage3d canvas{display:block; width:100%; height:100%;
   -webkit-mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 18%, #000 100%);
   mask-image:linear-gradient(90deg, rgba(0,0,0,0) 0%, #000 18%, #000 100%)}
@@ -261,6 +261,17 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
   text-wrap:balance}
 .mname span{display:block}
 .mast .mfacts,.mast .mcue{max-width:680px}
+@media (min-width:900px){
+  .mast .wrap{grid-template-columns:minmax(0,1fr) minmax(280px,400px); column-gap:56px; align-items:end}
+  .mastrow{grid-column:1/-1; grid-row:1}
+  .mname{grid-column:1; grid-row:2}
+  .mline{grid-column:1; grid-row:3}
+  .mfacts{grid-column:2; grid-row:2/4; align-self:end; flex-direction:column; align-items:flex-start;
+    gap:14px; max-width:none; margin:0 0 2px; padding:18px 0 0; border-top:1px solid rgba(207,167,104,.28)}
+  .mfacts i{display:none}
+  .mfacts span{font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:rgba(244,236,226,.78)}
+  .mcue{grid-column:1/-1; grid-row:4}
+}
 .mline{display:flex; align-items:center; gap:12px; margin-top:6px}
 .mline span{flex:1; height:1px; background:linear-gradient(90deg,rgba(207,167,104,.5),rgba(207,167,104,.05))}
 .mline span:last-child{background:linear-gradient(90deg,rgba(207,167,104,.05),rgba(207,167,104,.5))}
@@ -1194,25 +1205,25 @@ if (!stage || !canvas || reduce || !webglOK()) {
     for (let i = 0; i < pos.count; i++) {
       const x = pos.getX(i), y = pos.getY(i);
       const hang = (y + 4.75) / 9.5;                       /* 1 at the top, 0 at the hem */
-      const fold = Math.sin(x * 0.95 + 0.55) * 0.62 + Math.sin(x * 2.4 - 1.1) * 0.22;
+      const fold = Math.sin(x * 0.95 + 0.55) * 0.82 + Math.sin(x * 2.4 - 1.1) * 0.30;
       const z = fold * (0.30 + 0.70 * (1 - hang)) + Math.sin(y * 1.7 + x * 0.8) * 0.035;
       pos.setZ(i, z);
     }
     geo.computeVertexNormals();
 
     const mat = new THREE.MeshStandardMaterial({
-      color: 0x1b1917, roughness: 0.36, metalness: 0.72, side: THREE.DoubleSide, flatShading: false
+      color: 0x3a342d, roughness: 0.60, metalness: 0.28, side: THREE.DoubleSide, flatShading: false
     });
     const cloth = new THREE.Mesh(geo, mat);
     cloth.rotation.set(0.12, -0.38, -0.04);
     scene.add(cloth);
 
     /* brass key light, deep wine fill, thin rim from behind */
-    const key = new THREE.DirectionalLight(0xf0c78e, 4.4); key.position.set(-3.2, 3.4, 4.2); scene.add(key);
+    const key = new THREE.DirectionalLight(0xf0c78e, 3.2); key.position.set(-4.8, 1.8, 2.8); scene.add(key);
     const fill = new THREE.DirectionalLight(0x7b3046, 1.9); fill.position.set(4.0, -1.6, 2.4); scene.add(fill);
     const rim = new THREE.PointLight(0xffdcaa, 10.5, 14, 2); rim.position.set(2.6, 1.4, -2.4); scene.add(rim);
-    scene.add(new THREE.AmbientLight(0x141010, 1.0));
-    const top = new THREE.DirectionalLight(0xffe6bf, 1.4); top.position.set(0.4, 5.5, 1.2); scene.add(top);
+    scene.add(new THREE.AmbientLight(0x0d0a09, 0.5));
+    const top = new THREE.DirectionalLight(0xffe6bf, 0.8); top.position.set(0.4, 5.5, 1.2); scene.add(top);
 
     let running = true, visible = true, raf = null, last = 0;
     const clock = new THREE.Clock();
