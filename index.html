@@ -10,7 +10,6 @@
 <meta property="og:title" content="श्री सिद्ध विनायक गारमेंट्स — सहजनवा">
 <meta property="og:description" content="सहजनवा में पुरुषों के कपड़ों की दुकान। शर्ट, जींस, टी-शर्ट, रेडीमेड। रोज़ 9 से 8।">
 <meta property="og:type" content="website">
-<meta property="og:image" content="shop.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='31' fill='%234a2230'/%3E%3Cpath d='M25 15.5 32 22.5 39 15.5 45.5 19 48.5 27.5 42.5 30.5 41.5 47.5 22.5 47.5 21.5 30.5 15.5 27.5 18.5 19Z' fill='%23f7f2e9'/%3E%3C/svg%3E">
 <style>
 
@@ -307,11 +306,16 @@ footer{background:var(--hero-1); padding:44px 0 104px; border-top:1px solid rgba
 .shopband{padding:58px 0; background:#1F1F1F; border-top:1px solid var(--line)}
 .shopgrid{display:grid; gap:22px}
 .shopttl{font-family:Georgia,"Noto Serif Devanagari",serif; font-size:clamp(1.6rem,5.6vw,2.2rem); line-height:1.08; margin:0 0 10px; color:var(--cream)}
-.shopband .shot{transform:none; max-width:520px}
 .shopband .cta{justify-content:flex-start; margin-top:18px}
+.shopfacts{display:grid; gap:14px; margin:0; padding:16px 0 0; border-top:1px solid rgba(207,167,104,.22)}
+.shopfacts div{display:grid; gap:4px}
+.shopfacts dt{font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:var(--accent-2); margin:0}
+.shopfacts dd{margin:0; font-size:.95rem; color:rgba(244,236,226,.88); line-height:1.5}
+.shopfacts a{color:var(--cream); text-decoration:none; border-bottom:1px solid rgba(207,167,104,.4)}
+.shopfacts .mut{color:rgba(244,236,226,.55)}
 @media (min-width:760px){
   .mast{padding:118px 0 34px}
-  .shopgrid{grid-template-columns:.9fr 1.1fr; align-items:center; gap:34px}
+  .shopgrid{grid-template-columns:minmax(0,720px); align-items:center; gap:34px}
 }
 
 /* ===== original layer: intro motion, split hero, editorial list, tiles ===== */
@@ -630,7 +634,7 @@ body.fast{--hd:.02s}
       </div>
       <a class="cta2" href="#order">WhatsApp पर पूछें</a>
     </div>
-    <p class="sec-sub" style="margin-top:22px"><b>फोटो की जगह क्यों खाली है:</b> दुकान के कपड़ों की तस्वीरें online नहीं हैं, इसलिए यहाँ इंटरनेट से कोई तस्वीर नहीं उठाई गई और बनी-बनाई तस्वीर भी नहीं लगाई गई — जगह जान-बूझकर खाली रखी है। दुकान अपनी तस्वीरें देगी तो यही जगह भर जाएगी। दुकान की असली तस्वीर नीचे “दुकान” वाले हिस्से में है। किसी चीज़ का दाम, स्टॉक या ऑफर यहाँ नहीं लिखा — वो दुकान पर ही तय होगा।</p>
+    <p class="sec-sub" style="margin-top:22px"><b>फोटो की जगह क्यों खाली है:</b> दुकान के कपड़ों की तस्वीरें online नहीं हैं, इसलिए यहाँ इंटरनेट से कोई तस्वीर नहीं उठाई गई और बनी-बनाई तस्वीर भी नहीं लगाई गई — जगह जान-बूझकर खाली रखी है। दुकान अपनी तस्वीरें देगी तो यही जगह भर जाएगी। किसी चीज़ का दाम, स्टॉक या ऑफर यहाँ नहीं लिखा — वो दुकान पर ही तय होगा।</p>
   </div>
 </section>
 <section class="tagline" id="tagline">
@@ -641,14 +645,14 @@ body.fast{--hd:.02s}
 <section class="shopband" id="shop">
   <div class="wrap">
     <div class="shopgrid">
-      <figure class="shot">
-        <img src="shop.jpg" alt="श्री सिद्ध विनायक गारमेंट्स की दुकान, सहजनवा — साइन बोर्ड और बाहर रखे शर्ट-जींस" width="1000" height="750" loading="lazy">
-        <figcaption><b>Men's Wear</b> · बोर्ड पर मोबाइल 9005430706</figcaption>
-      </figure>
       <div class="shopcopy">
         <p class="kicker">दुकान</p>
         <h2 class="shopttl">सहजनवा मेन मार्केट</h2>
-        <p class="catnote">यही असली दुकान है — बोर्ड, शटर और बाहर रखे कपड़े। रोज़ 9:00 से 8:00, UPI और कार्ड चलता है। रास्ता और फ़ोन नीचे।</p>
+        <dl class="shopfacts">
+          <div><dt>पता</dt><dd>सहजनवा मेन मार्केट, सहजनवा, उत्तर प्रदेश 273209 <span class="mut">· प्लस कोड Q657+XJ</span></dd></div>
+          <div><dt>समय</dt><dd>रोज़ सुबह 9:00 से रात 8:00</dd></div>
+          <div><dt>फोन</dt><dd><a href="tel:+919005430706">+91 90054 30706</a></dd></div>
+        </dl>
         <div class="cta">
           <a class="btn btn-gold" href="#order">WhatsApp पर पूछें</a>
           <a class="btn btn-ghost" href="https://www.google.com/maps/search/?api=1&amp;query=Sri+Siddh+Vinayak+Garments&amp;query_place_id=ChIJEfV8bOQ4kTkRcWzIAY3FQIQ" target="_blank" rel="noopener">Maps पर खोलें</a>
