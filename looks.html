@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ट्राई द लुक — श्री सिद्ध विनायक गार्मेंट्स, सहजनवा</title>
+<meta name="description" content="छह लुक, एक रिंग पर — शर्ट, टी-शर्ट, जींस, पोलो, जैकेट और ट्राउज़र के लुक। पीस देखें, साइज़ चुनें और अपनी शॉर्टलिस्ट WhatsApp पर भेजें।">
+<meta name="theme-color" content="#181818">
+<meta name="robots" content="index,follow">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%234a2230'/%3E%3Cpath d='M25 15.5 L32 22.5 L39 15.5 L45.5 19 L48.5 27.5 L42.5 30.5 L41.5 47.5 L22.5 47.5 L21.5 30.5 L15.5 27.5 L18.5 19 Z' fill='%23f7f2e9'/%3E%3C/svg%3E">
+<style>
+:root{
+  --bg:#181818; --bg2:#131209; --card:#1F1F1F; --ink:#f7f2e9; --cream:#f4ece2;
+  --gold:#efd29a; --brass:#cfa768; --wine:#4a2230; --line:rgba(207,167,104,.2);
+  --muted:rgba(244,236,226,.62);
+  --ease:cubic-bezier(0.22,1,0.36,1);
+}
+*{box-sizing:border-box}
+body{margin:0; background:var(--bg); color:var(--cream);
+  font-family:"Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif; line-height:1.5;
+  -webkit-font-smoothing:antialiased}
+a{color:inherit}
+button{font:inherit; color:inherit}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--gold);color:#141110;padding:10px 16px;border-radius:999px;text-decoration:none}
+.skip:focus{top:12px}
+
+/* header */
+.top{display:flex; align-items:center; gap:10px; padding:12px 16px; border-bottom:1px solid rgba(207,167,104,.14);
+  position:sticky; top:0; z-index:40; background:rgba(24,24,24,.92); backdrop-filter:blur(10px)}
+.back{display:inline-flex; align-items:center; gap:6px; text-decoration:none; font-size:.78rem; color:var(--muted)}
+.back svg{width:14px;height:14px}
+.ttl{margin-left:auto; text-align:right; line-height:1.1}
+.ttl b{display:block; font-family:Georgia,"Noto Serif Devanagari",serif; font-size:.98rem}
+.ttl i{font-style:normal; font-size:.54rem; letter-spacing:.26em; text-transform:uppercase; color:var(--brass)}
+
+/* intro line */
+.lead{padding:26px 16px 6px; max-width:760px}
+.lead h1{margin:0 0 8px; font-family:Georgia,"Noto Serif Devanagari",serif; font-weight:600;
+  font-size:clamp(1.5rem,6.4vw,2.4rem); line-height:1.02; letter-spacing:-.01em}
+.lead p{margin:0; color:var(--muted); font-size:.9rem; max-width:46ch}
+
+/* stage */
+.stage{position:relative; padding:14px 0 0}
+.ringwrap{position:relative; height:clamp(360px,54vh,520px); perspective:1300px; overflow:hidden;
+  mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ring{position:absolute; inset:0; transform-style:preserve-3d; transition:transform .9s var(--ease)}
+.lcard{position:absolute; top:0; left:50%; width:clamp(148px,44vw,208px); height:100%;
+  margin-left:calc(clamp(148px,44vw,208px) / -2);
+  transform-style:preserve-3d; transition:filter .45s var(--ease), opacity .45s var(--ease);
+  will-change:transform,filter}
+.plate{position:relative; height:100%; border-radius:16px; overflow:hidden; cursor:pointer;
+  border:1px solid rgba(244,236,226,.12); text-align:left; width:100%; padding:0;
+  background:linear-gradient(170deg, var(--h,#241a1c) 0%, #14110f 62%, #0d0c0b 100%);
+  box-shadow:0 24px 60px -30px rgba(0,0,0,.9)}
+.plate::after{content:""; position:absolute; inset:0;
+  background:radial-gradient(60% 40% at 50% 12%, rgba(255,255,255,.10), transparent 70%)}
+.fig{position:absolute; left:50%; top:14%; width:56%; height:74%; transform:translateX(-50%);
+  border-radius:999px 999px 44% 44%; border:1px solid rgba(244,236,226,.22);
+  background:linear-gradient(180deg, rgba(244,236,226,.10), rgba(244,236,226,.02) 60%, transparent)}
+.fig::before{content:""; position:absolute; left:50%; top:-13%; width:34%; aspect-ratio:1; transform:translateX(-50%);
+  border-radius:50%; border:1px solid rgba(244,236,226,.22); background:rgba(244,236,226,.06)}
+.pnum{position:absolute; top:10px; left:12px; font-size:.58rem; letter-spacing:.28em; color:var(--gold)}
+.pname{position:absolute; left:12px; right:12px; bottom:12px; z-index:2}
+.pname b{display:block; font-family:Georgia,"Noto Serif Devanagari",serif; font-size:1.02rem; line-height:1.1}
+.pname span{display:block; margin-top:3px; font-size:.56rem; letter-spacing:.24em; text-transform:uppercase; color:rgba(244,236,226,.5)}
+.pchips{position:absolute; left:12px; right:12px; bottom:58px; display:flex; flex-wrap:wrap; gap:4px; z-index:2}
+.pchips i{font-style:normal; font-size:.56rem; padding:2px 7px; border-radius:999px;
+  border:1px solid rgba(244,236,226,.18); background:rgba(0,0,0,.3); color:rgba(244,236,226,.8)}
+.plate .view{position:absolute; right:10px; top:10px; z-index:3; font-size:.54rem; letter-spacing:.14em;
+  text-transform:uppercase; padding:5px 9px; border-radius:999px; border:1px solid rgba(239,210,154,.5);
+  color:var(--gold); background:rgba(0,0,0,.35); text-decoration:none}
+
+/* controls */
+.ctrl{display:flex; align-items:center; gap:10px; padding:14px 16px 4px}
+.arrows{display:flex; gap:8px}
+.ic{width:38px; height:38px; border-radius:50%; border:1px solid rgba(244,236,226,.22); background:transparent;
+  display:grid; place-items:center; cursor:pointer; transition:background .2s, border-color .2s}
+.ic:hover{background:rgba(239,210,154,.1); border-color:rgba(239,210,154,.45)}
+.ic svg{width:15px; height:15px}
+.segs{display:flex; gap:6px; flex:1; min-width:0}
+.seg{flex:1; min-width:0; height:26px; border:0; background:transparent; padding:0; cursor:pointer; position:relative;
+  display:flex; flex-direction:column; justify-content:flex-end; gap:4px}
+.seg span{font-size:.52rem; letter-spacing:.18em; color:rgba(244,236,226,.45); font-variant-numeric:tabular-nums}
+.seg.on span{color:var(--gold)}
+.seg .bar{display:block; height:2px; background:rgba(244,236,226,.16); position:relative; overflow:hidden}
+.seg .bar::after{content:""; position:absolute; inset:0; width:0; background:var(--gold)}
+.seg.on .bar::after{animation:fill 5s linear forwards}
+.seg.paused .bar::after{animation-play-state:paused}
+.seg.done .bar::after{width:100%; background:rgba(239,210,154,.55)}
+@keyframes fill{from{width:0}to{width:100%}}
+.hint{padding:0 16px 18px; font-size:.6rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,226,.4)}
+
+/* panel */
+.panel{margin:0 16px 20px; border:1px solid var(--line); border-radius:16px; background:var(--bg2); overflow:hidden}
+.panel h2{margin:0; padding:14px 16px; font-size:.66rem; letter-spacing:.3em; text-transform:uppercase;
+  color:var(--brass); border-bottom:1px solid var(--line); display:flex; align-items:center; gap:8px}
+.panel h2 b{font-weight:400; color:rgba(244,236,226,.45); letter-spacing:.16em}
+.prow{display:grid; grid-template-columns:1fr auto auto; align-items:center; gap:10px; padding:12px 14px;
+  border-bottom:1px solid rgba(244,236,226,.07)}
+.prow:last-of-type{border-bottom:0}
+.prow .nm{font-size:.92rem}
+.prow .nm small{display:block; font-size:.58rem; letter-spacing:.2em; text-transform:uppercase; color:rgba(244,236,226,.42)}
+.size{appearance:none; -webkit-appearance:none; background:#12100f; color:var(--cream); border:1px solid rgba(244,236,226,.2);
+  border-radius:8px; padding:7px 26px 7px 9px; font-size:.78rem; background-image:linear-gradient(45deg,transparent 50%,rgba(244,236,226,.5) 50%),linear-gradient(135deg,rgba(244,236,226,.5) 50%,transparent 50%);
+  background-position:calc(100% - 14px) 52%,calc(100% - 9px) 52%; background-size:5px 5px,5px 5px; background-repeat:no-repeat}
+.add{width:32px; height:32px; border-radius:50%; border:1px solid rgba(239,210,154,.5); background:rgba(239,210,154,.08);
+  color:var(--gold); display:grid; place-items:center; cursor:pointer; font-size:1rem; line-height:1}
+.add:hover{background:rgba(239,210,154,.18)}
+.add.ok{background:var(--gold); color:#171310; border-color:var(--gold)}
+.bundle{padding:14px; border-top:1px solid var(--line); display:grid; gap:10px}
+.bundle p{margin:0; font-size:.8rem; color:rgba(244,236,226,.66)}
+.bundle p b{color:var(--gold); font-weight:600}
+.btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 18px; border-radius:999px;
+  font-size:.84rem; font-weight:600; text-decoration:none; border:1px solid transparent; cursor:pointer;
+  transition:transform .18s var(--ease), background .18s}
+.btn:active{transform:scale(.98)}
+.btn-gold{background:var(--gold); color:#171310}
+.btn-ghost{border-color:rgba(244,236,226,.24); background:transparent; color:var(--cream)}
+.btn-row{display:flex; flex-wrap:wrap; gap:8px}
+.btn-row .btn{flex:1 1 160px}
+
+/* modal */
+.modal{position:fixed; inset:0; z-index:90; display:none; align-items:flex-end; justify-content:center;
+  background:rgba(8,7,6,.78); backdrop-filter:blur(6px)}
+.modal[open]{display:flex}
+.sheet{width:100%; max-width:520px; max-height:92svh; overflow:auto; background:var(--card);
+  border-radius:20px 20px 0 0; border-top:1px solid var(--line); padding:16px 16px calc(18px + env(safe-area-inset-bottom))}
+.sheet header{display:flex; align-items:center; gap:10px; margin-bottom:12px}
+.sheet header b{font-family:Georgia,"Noto Serif Devanagari",serif; font-size:1.06rem}
+.sheet header .x{margin-left:auto; width:34px; height:34px; border-radius:50%; border:1px solid rgba(244,236,226,.2);
+  background:transparent; cursor:pointer}
+.canvas{position:relative; border-radius:14px; overflow:hidden; aspect-ratio:3/4; max-height:52svh;
+  background:linear-gradient(170deg,var(--h,#241a1c),#0d0c0b); border:1px solid rgba(244,236,226,.12)}
+.canvas .fig{top:16%; height:70%}
+.pin{position:absolute; width:26px; height:26px; border-radius:50%; border:1px solid rgba(239,210,154,.7);
+  background:rgba(15,13,12,.82); color:var(--gold); font-size:.68rem; display:grid; place-items:center; cursor:pointer;
+  transform:translate(-50%,-50%); z-index:3}
+.pin.on{background:var(--gold); color:#171310; border-color:var(--gold)}
+.pinlabel{position:absolute; left:0; right:0; bottom:0; padding:10px 12px; background:linear-gradient(0deg,rgba(8,7,6,.9),transparent);
+  font-size:.82rem; z-index:4}
+.pinlabel b{color:var(--gold); font-weight:600}
+.pins-note{margin:10px 0 0; font-size:.7rem; color:rgba(244,236,226,.45)}
+
+/* shortlist */
+.slist{display:grid; gap:8px; margin:0 0 12px; padding:0; list-style:none}
+.slist li{display:flex; align-items:center; gap:10px; padding:10px 12px; border:1px solid rgba(244,236,226,.12); border-radius:10px; font-size:.84rem}
+.slist li .rm{margin-left:auto; background:transparent; border:0; color:rgba(244,236,226,.5); cursor:pointer; font-size:.9rem}
+.slist .empty{display:block; padding:14px; text-align:center; color:rgba(244,236,226,.45); font-size:.84rem; border:1px dashed rgba(244,236,226,.16); border-radius:10px}
+.note{font-size:.68rem; color:rgba(244,236,226,.42); margin:10px 0 0}
+
+footer{padding:18px 16px 40px; font-size:.66rem; color:rgba(244,236,226,.4); line-height:1.7}
+footer a{color:rgba(244,236,226,.65)}
+
+@media (min-width:900px){
+  .wrap{max-width:1180px; margin:0 auto; padding:0 28px}
+  .lead{padding:40px 0 10px; max-width:none}
+  .main{display:grid; grid-template-columns:minmax(0,1fr) 380px; gap:32px; align-items:start}
+  .panel{margin:0 0 20px}
+  .ringwrap{height:560px}
+  .sheet{border-radius:20px; max-height:88vh; margin:auto}
+  .modal{align-items:center}
+}
+@media (prefers-reduced-motion:reduce){
+  .ring{transition:none}
+  .lcard{transition:none}
+  .seg.on .bar::after{animation:none; width:100%}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#stage">लुक पर जाएँ</a>
+
+<header class="top">
+  <a class="back" href="./index.html">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+    दुकान का पेज
+  </a>
+  <span class="ttl"><b>श्री सिद्ध विनायक</b><i>Try the Look</i></span>
+</header>
+
+<div class="wrap">
+  <section class="lead">
+    <h1>ट्राई द लुक</h1>
+    <p>छह लुक एक घूमती रिंग पर — सामने वाला लुक पूरा, दूर वाले छोटे और धुँधले। पीस देखिए, साइज़ चुनिए और अपनी शॉर्टलिस्ट दुकान को WhatsApp पर भेज दीजिए।</p>
+  </section>
+
+  <div class="main">
+    <section class="stage" id="stage" aria-roledescription="कैरोसेल" aria-label="छह लुक">
+      <div class="ringwrap">
+        <div class="ring" id="ring"></div>
+      </div>
+      <div class="ctrl">
+        <div class="arrows">
+          <button class="ic" id="prev" type="button" aria-label="पिछला लुक">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+          </button>
+          <button class="ic" id="next" type="button" aria-label="अगला लुक">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+        <div class="segs" id="segs" role="tablist" aria-label="लुक 01 से 06"></div>
+        <button class="ic" id="play" type="button" aria-label="रोकें" aria-pressed="false">
+          <svg id="playIcon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+        </button>
+      </div>
+      <p class="hint" id="hint">हर 5 सेकंड में अगला · तीर, स्वाइप या नीचे के नंबर से भी</p>
+    </section>
+
+    <aside class="panel" aria-label="इस लुक में">
+      <h2>इस लुक में <b id="pcount"></b></h2>
+      <div id="prows"></div>
+      <div class="bundle">
+        <p id="bundleline"></p>
+        <div class="btn-row">
+          <button class="btn btn-gold" id="addlook" type="button">पूरा लुक जोड़ें</button>
+          <button class="btn btn-ghost" id="opensl" type="button">शॉर्टलिस्ट (0)</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<footer>
+  <p>ये छह लुक इस समय ढाँचा हैं — हर लुक की असली तस्वीर दुकान की अपनी आएगी, तब प्लेट की जगह वही भर जाएगी। किसी दूसरी दुकान, ब्रांड या इंटरनेट की तस्वीर यहाँ नहीं लगाई गई है।</p>
+  <p>कीमत दुकान पर या WhatsApp पर तय होगी — वेबसाइट पर कोई कीमत नहीं लिखी। शॉर्टलिस्ट आपके फोन में ही रहती है; यह पूछताछ है, पक्का ऑर्डर नहीं।</p>
+  <p><a href="./index.html">दुकान का पेज</a> · रोज़ 9:00–8:00 · +91 90054 30706</p>
+</footer>
+
+<div class="modal" id="lookModal" role="dialog" aria-modal="true" aria-labelledby="lmTitle">
+  <div class="sheet">
+    <header>
+      <b id="lmTitle">लुक</b>
+      <button class="x" id="lmClose" type="button" aria-label="बंद करें">✕</button>
+    </header>
+    <div class="canvas" id="lmCanvas">
+      <div class="fig"></div>
+      <div id="lmPins"></div>
+      <div class="pinlabel" id="lmLabel"></div>
+    </div>
+    <p class="pins-note">नंबर वाले गोले पर टैप कीजिए — हर नंबर उस पीस का नाम बताता है।</p>
+    <div class="btn-row" style="margin-top:12px">
+      <button class="btn btn-gold" id="lmAdd" type="button">इस लुक को शॉर्टलिस्ट में डालें</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="slModal" role="dialog" aria-modal="true" aria-labelledby="slTitle">
+  <div class="sheet">
+    <header>
+      <b id="slTitle">आपकी शॉर्टलिस्ट</b>
+      <button class="x" id="slClose" type="button" aria-label="बंद करें">✕</button>
+    </header>
+    <ul class="slist" id="slList"></ul>
+    <p class="note" id="slNote"></p>
+    <div class="btn-row">
+      <a class="btn btn-gold" id="slWa" href="#" target="_blank" rel="noopener">WhatsApp पर भेजें</a>
+      <button class="btn btn-ghost" id="slClear" type="button">साफ करें</button>
+    </div>
+  </div>
+</div>
+
+<noscript>
+  <div class="wrap"><p>छह लुक: शर्ट और ट्राउज़र · टी-शर्ट और जींस · शर्ट और जींस · पोलो और ट्राउज़र · जैकेट, टी-शर्ट और जींस · पोलो, जैकेट और ट्राउज़र। कीमत दुकान पर।</p></div>
+</noscript>
+
+<script>
+(function(){
+  "use strict";
+  var LOOKS = [
+    {n:"01", name:"ऑफिस लुक", en:"Office Look", h:"#241a1c", pieces:[{p:"शर्ट",e:"Shirt"},{p:"ट्राउज़र",e:"Trouser"}]},
+    {n:"02", name:"वीकेंड लुक", en:"Weekend Look", h:"#1d2024", pieces:[{p:"टी-शर्ट",e:"T-Shirt"},{p:"जींस",e:"Jeans"}]},
+    {n:"03", name:"डेनिम लुक", en:"Denim Look", h:"#1b2320", pieces:[{p:"शर्ट",e:"Shirt"},{p:"जींस",e:"Jeans"}]},
+    {n:"04", name:"स्मार्ट कैज़ुअल", en:"Smart Casual", h:"#221c24", pieces:[{p:"पोलो",e:"Polo"},{p:"ट्राउज़र",e:"Trouser"}]},
+    {n:"05", name:"विंटर लेयर", en:"Winter Layer", h:"#201c16", pieces:[{p:"जैकेट",e:"Jacket"},{p:"टी-शर्ट",e:"T-Shirt"},{p:"जींस",e:"Jeans"}]},
+    {n:"06", name:"ईवनिंग लुक", en:"Evening Look", h:"#1a1c22", pieces:[{p:"पोलो",e:"Polo"},{p:"जैकेट",e:"Jacket"},{p:"ट्राउज़र",e:"Trouser"}]}
+  ];
+  var SIZES = ["S","M","L","XL","XXL"];
+  var WA = "https://wa.me/919005430706?text=";
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var ring = document.getElementById("ring");
+  var segsBox = document.getElementById("segs");
+  var prows = document.getElementById("prows");
+  var pcount = document.getElementById("pcount");
+  var bundleline = document.getElementById("bundleline");
+  var opensl = document.getElementById("opensl");
+  var hint = document.getElementById("hint");
+  var playBtn = document.getElementById("play");
+  var playIcon = document.getElementById("playIcon");
+
+  var cur = 0, timer = null, paused = false, visible = true;
+  var cards = [], segs = [];
+
+  /* ---------- build cards + segments ---------- */
+  LOOKS.forEach(function(L, i){
+    var card = document.createElement("div");
+    card.className = "lcard";
+    card.innerHTML =
+      '<button class="plate" type="button" style="--h:' + L.h + '" aria-label="' + L.name + ' — लुक देखें">' +
+        '<span class="fig" aria-hidden="true"></span>' +
+        '<span class="pnum">No.' + L.n + '</span>' +
+        '<span class="view">View look</span>' +
+        '<span class="pchips">' + L.pieces.map(function(p){ return '<i>' + p.p + '</i>'; }).join("") + '</span>' +
+        '<span class="pname"><b>' + L.name + '</b><span>' + L.en + '</span></span>' +
+      '</button>';
+    card.querySelector(".plate").addEventListener("click", function(){ openLook(i); });
+    ring.appendChild(card);
+    cards.push(card);
+
+    var seg = document.createElement("button");
+    seg.type = "button";
+    seg.className = "seg";
+    seg.setAttribute("role", "tab");
+    seg.innerHTML = '<span>' + L.n + '</span><span class="bar"></span>';
+    seg.addEventListener("click", function(){ go(i); });
+    segsBox.appendChild(seg);
+    segs.push(seg);
+  });
+
+  function radius(){
+    var w = cards[0] ? cards[0].getBoundingClientRect().width : 180;
+    return Math.round(w * 1.28);
+  }
+
+  function layout(){
+    var R = radius();
+    cards.forEach(function(c, i){
+      c.style.transform = "rotateY(" + (i * 60) + "deg) translateZ(" + R + "px)";
+    });
+    place(R);
+  }
+
+  function place(R){
+    ring.style.transform = "translateZ(-" + R + "px) rotateY(" + (-cur * 60) + "deg)";
+  }
+
+  function paint(){
+    var R = radius();
+    place(R);
+    cards.forEach(function(c, i){
+      var d = ((i - cur + 9) % 6) - 3;            /* -3..2 */
+      var a = Math.abs(d);
+      var far = a >= 3;
+      c.style.opacity = far ? "0" : String(Math.max(.25, 1 - a * 0.28));
+      c.style.filter = reduce ? "none" : "blur(" + Math.min(a * 1.1, 3).toFixed(1) + "px)";
+      c.style.zIndex = String(10 - a);
+      c.setAttribute("aria-hidden", far || a > 0 ? "true" : "false");
+    });
+    segs.forEach(function(s, i){
+      s.classList.toggle("on", i === cur);
+      s.classList.toggle("done", i < cur);
+      s.classList.remove("paused");
+    });
+    if (paused) { segs[cur].classList.add("paused"); }
+    renderPanel();
+  }
+
+  function go(i){
+    cur = (i + 6) % 6;
+    paint();
+    restart();
+  }
+  function next(){ go(cur + 1); }
+  function prev(){ go(cur - 1); }
+
+  function restart(){
+    if (timer) { clearInterval(timer); timer = null; }
+    if (reduce || paused || !visible) return;
+    timer = setInterval(next, 5000);
+  }
+
+  /* ---------- panel ---------- */
+  var picks = {};   /* key: lookIdx:pieceIdx -> size */
+
+  function renderPanel(){
+    var L = LOOKS[cur];
+    pcount.textContent = "· " + L.pieces.length + " पीस";
+    prows.innerHTML = "";
+    L.pieces.forEach(function(p, k){
+      var key = cur + ":" + k;
+      var row = document.createElement("div");
+      row.className = "prow";
+      row.innerHTML =
+        '<span class="nm">' + p.p + '<small>' + p.e + '</small></span>' +
+        '<select class="size" aria-label="' + p.p + ' का साइज़">' +
+          SIZES.map(function(s){ return '<option' + ((picks[key] || "L") === s ? ' selected' : '') + '>' + s + '</option>'; }).join("") +
+        '</select>' +
+        '<button class="add" type="button" aria-label="' + p.p + ' जोड़ें">+</button>';
+      row.querySelector("select").addEventListener("change", function(ev){
+        picks[key] = ev.target.value;
+      });
+      var btn = row.querySelector(".add");
+      btn.addEventListener("click", function(){
+        addItem(cur, k, row.querySelector("select").value);
+        btn.classList.add("ok"); btn.textContent = "✓";
+        setTimeout(function(){ btn.classList.remove("ok"); btn.textContent = "+"; }, 1200);
+      });
+      prows.appendChild(row);
+    });
+    var inSl = shortlist.filter(function(s){ return s.look === cur; }).length;
+    bundleline.innerHTML = "<b>" + L.pieces.length + " पीस का लुक</b> · कीमत दुकान पर या WhatsApp पर तय होगी" +
+      (inSl ? " · " + inSl + " पीस शॉर्टलिस्ट में" : "");
+  }
+
+  /* ---------- shortlist ---------- */
+  var shortlist = [];
+  try { shortlist = JSON.parse(localStorage.getItem("sv-shortlist-v1") || "[]") || []; } catch(e){ shortlist = []; }
+  function save(){ try { localStorage.setItem("sv-shortlist-v1", JSON.stringify(shortlist)); } catch(e){} }
+
+  function addItem(li, pi, size){
+    var L = LOOKS[li], p = L.pieces[pi];
+    var exists = shortlist.some(function(s){ return s.look === li && s.piece === pi; });
+    if (!exists) {
+      shortlist.push({look: li, piece: pi, size: size, name: p.p, lookName: L.name, n: L.n});
+      save(); renderSL(); renderPanel();
+    }
+  }
+  function addLook(li){
+    LOOKS[li].pieces.forEach(function(p, k){ addItem(li, k, picks[li + ":" + k] || "L"); });
+    renderSL();
+  }
+  function renderSL(){
+    var list = document.getElementById("slList");
+    opensl.textContent = "शॉर्टलिस्ट (" + shortlist.length + ")";
+    list.innerHTML = "";
+    if (!shortlist.length){
+      list.innerHTML = '<li class="empty">अभी कुछ नहीं चुना। लुक देखिए और + दबाइए।</li>';
+    } else {
+      shortlist.forEach(function(s, idx){
+        var li = document.createElement("li");
+        li.innerHTML = '<span><b>' + s.name + '</b> · ' + s.size + '<br><small style="color:rgba(244,236,226,.45)">No.' + s.n + ' ' + s.lookName + '</small></span>' +
+          '<button class="rm" type="button" aria-label="हटाएँ">✕</button>';
+        li.querySelector(".rm").addEventListener("click", function(){
+          shortlist.splice(idx, 1); save(); renderSL(); renderPanel();
+        });
+        list.appendChild(li);
+      });
+    }
+    document.getElementById("slNote").textContent = shortlist.length
+      ? "कीमत और स्टॉक दुकान WhatsApp पर बताएगी। यह पूछताछ है, पक्का ऑर्डर नहीं।"
+      : "शॉर्टलिस्ट सिर्फ़ इस फोन में सेव रहती है।";
+    var msg = "नमस्ते श्री सिद्ध विनायक गार्मेंट्स! मेरी शॉर्टलिस्ट:\n" +
+      shortlist.map(function(s){ return "No." + s.n + " " + s.lookName + " — " + s.name + " (" + s.size + ")"; }).join("\n") +
+      "\n\nकीमत और उपलब्धता बता दीजिए।";
+    document.getElementById("slWa").href = WA + encodeURIComponent(msg);
+  }
+
+  /* ---------- look popup with pins ---------- */
+  var lm = document.getElementById("lookModal");
+  var lmPins = document.getElementById("lmPins");
+  var lmLabel = document.getElementById("lmLabel");
+  var lmIdx = 0;
+
+  function openLook(i){
+    lmIdx = i;
+    var L = LOOKS[i];
+    document.getElementById("lmTitle").textContent = "No." + L.n + " · " + L.name;
+    var cv = document.getElementById("lmCanvas");
+    cv.style.setProperty("--h", L.h);
+    lmPins.innerHTML = "";
+    var ys = L.pieces.length === 3 ? [28, 52, 76] : [34, 70];
+    L.pieces.forEach(function(p, k){
+      var pin = document.createElement("button");
+      pin.type = "button";
+      pin.className = "pin" + (k === 0 ? " on" : "");
+      pin.style.left = "50%";
+      pin.style.top = ys[k] + "%";
+      pin.textContent = String(k + 1);
+      pin.setAttribute("aria-label", (k + 1) + " · " + p.p);
+      pin.addEventListener("click", function(){
+        [].forEach.call(lmPins.children, function(c){ c.classList.remove("on"); });
+        pin.classList.add("on");
+        lmLabel.innerHTML = "<b>" + (k + 1) + ".</b> " + p.p + " · " + p.e;
+      });
+      lmPins.appendChild(pin);
+    });
+    lmLabel.innerHTML = "<b>1.</b> " + L.pieces[0].p + " · " + L.pieces[0].e;
+    lm.setAttribute("open", "");
+  }
+  document.getElementById("lmClose").addEventListener("click", function(){ lm.removeAttribute("open"); });
+  document.getElementById("lmAdd").addEventListener("click", function(){ addLook(lmIdx); lm.removeAttribute("open"); openSL(); });
+
+  var sl = document.getElementById("slModal");
+  function openSL(){ renderSL(); sl.setAttribute("open", ""); }
+  document.getElementById("opensl").addEventListener("click", openSL);
+  document.getElementById("slClose").addEventListener("click", function(){ sl.removeAttribute("open"); });
+  document.getElementById("slClear").addEventListener("click", function(){
+    shortlist = []; save(); renderSL(); renderPanel();
+  });
+  [lm, sl].forEach(function(m){
+    m.addEventListener("click", function(ev){ if (ev.target === m) m.removeAttribute("open"); });
+  });
+
+  /* ---------- controls ---------- */
+  document.getElementById("prev").addEventListener("click", prev);
+  document.getElementById("next").addEventListener("click", next);
+  playBtn.addEventListener("click", function(){
+    paused = !paused;
+    playBtn.setAttribute("aria-pressed", String(paused));
+    playBtn.setAttribute("aria-label", paused ? "चलाएँ" : "रोकें");
+    playIcon.innerHTML = paused
+      ? '<path d="M8 5l11 7-11 7z"/>'
+      : '<rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/>';
+    hint.textContent = paused ? "रुका हुआ — चलाने के लिए ▶ दबाइए" : "हर 5 सेकंड में अगला · तीर, स्वाइप या नीचे के नंबर से भी";
+    paint(); restart();
+  });
+
+  document.addEventListener("keydown", function(ev){
+    if (ev.key === "ArrowRight") { next(); }
+    else if (ev.key === "ArrowLeft") { prev(); }
+    else if (ev.key === "Escape") { lm.removeAttribute("open"); sl.removeAttribute("open"); }
+  });
+
+  var sx = null;
+  var wrap = document.querySelector(".ringwrap");
+  wrap.addEventListener("pointerdown", function(e){ sx = e.clientX; });
+  wrap.addEventListener("pointerup", function(e){
+    if (sx === null) return;
+    var dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { dx < 0 ? next() : prev(); }
+  });
+
+  if ("IntersectionObserver" in window){
+    new IntersectionObserver(function(es){
+      visible = es[0].isIntersecting;
+      restart();
+    }, {threshold: 0.25}).observe(document.getElementById("stage"));
+  }
+  document.addEventListener("visibilitychange", function(){
+    visible = !document.hidden;
+    restart();
+  });
+  window.addEventListener("resize", function(){ layout(); });
+
+  layout();
+  renderSL();
+  paint();
+  restart();
+})();
+</script>
+</body>
+</html>
