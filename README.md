@@ -12,7 +12,9 @@ Only what the shop's public Google listing and its own photographs support: name
 
 ## Photographs
 
-The shopfront photograph is the shop owner's own. The four product tiles are deliberately empty plates: they wait for the shop owner's own garment photographs and are replaced one line at a time, with each tile tinting itself to its photo's colour. No stock images and no other brand's photos are used anywhere.
+There is no shop photograph on the page: the shop asked for the shopfront picture to be taken down, so the visit details are plain text (address, hours, phone, WhatsApp and Maps buttons).
+
+The four product tiles are deliberately empty plates: they wait for the shop owner's own garment photographs and are replaced one line at a time, with each tile tinting itself to its photo's colour. No stock images and no other brand's photos are used anywhere.
 
 ## Orders
 
